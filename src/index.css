@@ -1,0 +1,290 @@
+@import "tailwindcss";
+
+/* *************** FIELD GUIDE THEME — earthy, paper-textured, ink-stamped */
+@theme {
+  /* Parchment / paper neutrals */
+  --color-parchment-50: #faf6ee;
+  --color-parchment-100: #f4ecd8;
+  --color-parchment-200: #ead9b6;
+  --color-parchment-300: #ddc492;
+  --color-parchment-400: #c5a967;
+
+  /* Ink — the writing color */
+  --color-ink-50: #f4f1ec;
+  --color-ink-200: #c8bfb1;
+  --color-ink-300: #a89c87;
+  --color-ink-400: #6b5f4c;
+  --color-ink-600: #3d3527;
+  --color-ink-700: #2d2719;
+  --color-ink-800: #221d14;
+  --color-ink-900: #161109;
+
+  /* Moss — for the trail / "do it" affirmations */
+  --color-moss-100: #e2e7d0;
+  --color-moss-300: #a8b780;
+  --color-moss-500: #6b7f3e;
+  --color-moss-600: #556729;
+  --color-moss-700: #3f4d1d;
+
+  /* Ochre — for fueling, focus, warnings */
+  --color-ochre-100: #fbe8c4;
+  --color-ochre-300: #e9b96a;
+  --color-ochre-500: #c8862a;
+  --color-ochre-600: #a86c1a;
+  --color-ochre-700: #7e4f10;
+
+  /* Rust — for danger / drop / dead-weight */
+  --color-rust-100: #f3d3c4;
+  --color-rust-300: #d68265;
+  --color-rust-500: #ad4a2a;
+  --color-rust-600: #8a371d;
+  --color-rust-700: #5f2410;
+
+  /* Faded sky — for delays / pauses */
+  --color-sky-faded-100: #d8e1e7;
+  --color-sky-faded-300: #92a8b6;
+  --color-sky-faded-500: #5a7585;
+  --color-sky-faded-700: #3a5160;
+
+  /* Type stack */
+  --font-display: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Custom shadow — soft like pressed paper */
+  --shadow-paper: 0 1px 0 rgba(34, 29, 20, 0.06), 0 8px 24px -12px rgba(34, 29, 20, 0.18);
+
+  /* Animations */
+  --animate-rise: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-stamp: stamp 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-flicker: flicker 1.6s ease-in-out infinite;
+  --animate-drift: drift 20s ease-in-out infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stamp {
+  0% {
+    opacity: 0;
+    transform: scale(1.6) rotate(-12deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.94) rotate(-3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-4deg);
+  }
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-1deg);
+  }
+  35% {
+    opacity: 0.78;
+    transform: scale(0.95) rotate(2deg);
+  }
+  65% {
+    opacity: 0.92;
+    transform: scale(1.04) rotate(-2deg);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-12px, -8px, 0);
+  }
+}
+
+/* *************** Base canvas — parchment, grain, faint contour lines */
+html,
+body {
+  background-color: var(--color-parchment-50);
+  color: var(--color-ink-800);
+  font-family: var(--font-sans);
+  font-feature-settings: 'ss01', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-image:
+    /* very faint topographic contour rings */
+    radial-gradient(
+      circle at 18% 22%,
+      transparent 0,
+      transparent 80px,
+      rgba(126, 79, 16, 0.04) 80px,
+      rgba(126, 79, 16, 0.04) 81px,
+      transparent 81px,
+      transparent 160px,
+      rgba(126, 79, 16, 0.035) 160px,
+      rgba(126, 79, 16, 0.035) 161px,
+      transparent 161px,
+      transparent 240px,
+      rgba(126, 79, 16, 0.03) 240px,
+      rgba(126, 79, 16, 0.03) 241px,
+      transparent 241px
+    ),
+    radial-gradient(
+      circle at 82% 78%,
+      transparent 0,
+      transparent 100px,
+      rgba(85, 103, 41, 0.04) 100px,
+      rgba(85, 103, 41, 0.04) 101px,
+      transparent 101px,
+      transparent 200px,
+      rgba(85, 103, 41, 0.035) 200px,
+      rgba(85, 103, 41, 0.035) 201px,
+      transparent 201px
+    ),
+    /* paper grain via SVG noise */
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.13  0 0 0 0 0.10  0 0 0 0 0.06  0 0 0 0.10 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-attachment: fixed;
+  background-size:
+    auto,
+    auto,
+    180px 180px;
+}
+
+/* *************** Selection */
+::selection {
+  background: var(--color-ochre-300);
+  color: var(--color-ink-900);
+}
+
+/* *************** Scrollbar — earthy */
+* {
+  scrollbar-color: var(--color-parchment-300) transparent;
+  scrollbar-width: thin;
+}
+
+/* *************** Field-card — base aesthetic for paper panels */
+.field-card {
+  background-color: rgba(255, 252, 245, 0.86);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.13  0 0 0 0 0.10  0 0 0 0 0.06  0 0 0 0.06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  border: 1px solid var(--color-parchment-300);
+  box-shadow: var(--shadow-paper);
+}
+
+/* *************** Inked headline — display serif with optical sizing */
+.headline-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+}
+
+/* *************** For genuinely large display lines, push to the display end of opsz */
+.headline-display.text-4xl,
+.headline-display.text-5xl,
+.headline-display.text-6xl,
+.headline-display[class*="text-[2"],
+.headline-display[class*="text-[3"] {
+  font-variation-settings: 'opsz' 120;
+  letter-spacing: -0.025em;
+  line-height: 0.95;
+}
+
+/* *************** Caption — uppercase mono used widely */
+.caption-stamp {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-weight: 700;
+  font-size: 0.66rem;
+}
+
+/* *************** Dashed rule — looks like a tear-along guide */
+.rule-dashed {
+  background-image: linear-gradient(
+    to right,
+    var(--color-parchment-400) 0,
+    var(--color-parchment-400) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  background-size: 12px 1px;
+  background-repeat: repeat-x;
+  height: 1px;
+}
+
+/* *************** Field stamp — mimics a rubber-stamp impression */
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid currentColor;
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-weight: 700;
+  padding: 0.65rem 1.2rem;
+  position: relative;
+  filter: contrast(1.05);
+}
+
+.stamp::before {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  border: 1px dashed currentColor;
+  opacity: 0.4;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* *************** Inkblot button — primary CTA in the field-guide style */
+.btn-ink {
+  background: var(--color-ink-800);
+  color: var(--color-parchment-50);
+  border: 1px solid var(--color-ink-900);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 1px 0 rgba(34, 29, 20, 0.2),
+    0 8px 18px -10px rgba(34, 29, 20, 0.55);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.btn-ink:hover:not(:disabled) {
+  background: var(--color-ink-900);
+  transform: translateY(-1px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 2px 0 rgba(34, 29, 20, 0.25),
+    0 14px 24px -10px rgba(34, 29, 20, 0.6);
+}
+
+.btn-ink:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* *************** Focus ring — ochre, accessible */
+:where(button, a, input, textarea):focus-visible {
+  outline: 2px solid var(--color-ochre-500);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
